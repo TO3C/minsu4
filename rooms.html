@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客房介绍 | 海悦轩 · 三亚精品民宿</title>
+    <meta name="description" content="海悦轩精品民宿客房介绍，海景豪华套房、花园别墅房、泳池景观房等多种房型选择，满足不同需求。">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--color-deep-ocean) 0%, var(--color-ocean-light) 100%);
+            padding: 150px var(--space-xl) 100px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--space-md);
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: var(--space-md) var(--space-xl);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--color-warm-sand);
+            border-radius: var(--radius-md);
+            background: white;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--color-coral);
+        }
+
+        .rooms-section {
+            padding: var(--space-xxl) var(--space-xl);
+            background: linear-gradient(180deg, var(--color-pearl-white) 0%, var(--color-warm-sand) 100%);
+        }
+
+        .rooms-grid-detailed {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .room-card-detailed {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-medium);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-card-detailed:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-gallery {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .room-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .room-card-detailed:hover .room-gallery img {
+            transform: scale(1.05);
+        }
+
+        .room-badge-premium {
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            background: linear-gradient(135deg, var(--color-coral), var(--color-coral-dark));
+            color: white;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-md);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .room-content {
+            padding: var(--space-lg);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-header-detailed {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-sm);
+        }
+
+        .price-main {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-coral);
+        }
+
+        .price-unit {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin: var(--space-md) 0;
+            padding: var(--space-md) 0;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .amenity-tag {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: var(--color-warm-sand);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        .room-highlights {
+            list-style: none;
+            margin: var(--space-md) 0;
+        }
+
+        .room-highlights li {
+            padding: var(--space-xs) 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-text-medium);
+        }
+
+        .room-highlights li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-palm-green);
+            font-weight: bold;
+        }
+
+        .room-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: auto;
+        }
+
+        .room-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .rooms-grid-detailed {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .room-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader"></div>
+    </div>
+
+    <nav class="navbar scrolled" id="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌴</div>
+            <span>海悦轩</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="rooms.html">客房</a></li>
+            <li><a href="booking.html" class="nav-cta">立即预定</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <p class="section-tag" style="color: var(--color-sand-gold);">Accommodations</p>
+            <h1>精选客房</h1>
+            <p>每一间客房都是独特的艺术品，为您打造专属的度假体验</p>
+        </div>
+    </header>
+
+    <div class="filter-bar">
+        <div class="filter-container">
+            <div class="filter-group">
+                <label class="filter-label">价格范围：</label>
+                <select class="filter-select" id="priceFilter">
+                    <option value="all">全部价格</option>
+                    <option value="budget">¥1000以下</option>
+                    <option value="standard">¥1000-1500</option>
+                    <option value="luxury">¥1500以上</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">入住人数：</label>
+                <select class="filter-select" id="guestFilter">
+                    <option value="all">全部</option>
+                    <option value="2">2人</option>
+                    <option value="4">4人</option>
+                    <option value="6">6人及以上</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">房型特色：</label>
+                <select class="filter-select" id="featureFilter">
+                    <option value="all">全部特色</option>
+                    <option value="ocean">海景房</option>
+                    <option value="pool">私人泳池</option>
+                    <option value="garden">花园景观</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <section class="rooms-section">
+        <div class="rooms-grid-detailed">
+            <div class="room-card-detailed" data-price="luxury" data-guests="2" data-feature="ocean pool">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="海景豪华套房">
+                    <span class="room-badge-premium">热门推荐</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">海景豪华套房</h3>
+                            <p class="room-subtitle">80㎡ · 大床 · 最多2人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥1,280</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">🌊 无敌海景</span>
+                        <span class="amenity-tag">🏊 私人泳池</span>
+                        <span class="amenity-tag">🛁 按摩浴缸</span>
+                        <span class="amenity-tag">🍷 迷你吧</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>270度全海景落地窗</li>
+                        <li>独立无边际私人泳池</li>
+                        <li>超大观景阳台配躺椅</li>
+                        <li>奢华卫浴配备品</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=ocean-suite" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('ocean-suite')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card-detailed" data-price="luxury" data-guests="4" data-feature="garden pool">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="花园别墅房">
+                    <span class="room-badge-premium" style="background: var(--color-palm-green);">家庭首选</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">花园别墅房</h3>
+                            <p class="room-subtitle">120㎡ · 双大床 · 最多4人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥1,680</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">🌺 热带花园</span>
+                        <span class="amenity-tag">🏠 独栋别墅</span>
+                        <span class="amenity-tag">🍳 厨房设施</span>
+                        <span class="amenity-tag">🛋️ 独立客厅</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>独栋别墅设计，私密性极佳</li>
+                        <li>自带热带庭院和私人泳池</li>
+                        <li>全套厨房设施，可自炊</li>
+                        <li>适合家庭或朋友聚会</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=garden-villa" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('garden-villa')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card-detailed" data-price="standard" data-guests="2" data-feature="pool">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="泳池景观房">
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">泳池景观房</h3>
+                            <p class="room-subtitle">60㎡ · 大床 · 最多2人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥980</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">🏊 泳池景观</span>
+                        <span class="amenity-tag">🌴 露台休憩</span>
+                        <span class="amenity-tag">🛏️ 舒适大床</span>
+                        <span class="amenity-tag">📺 智能电视</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>面向主泳池的优美景观</li>
+                        <li>热带风情装饰风格</li>
+                        <li>私人露台配休憩座椅</li>
+                        <li>性价比之选，品质不打折</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=pool-view" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('pool-view')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card-detailed" data-price="standard" data-guests="2" data-feature="ocean">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80" alt="海景大床房">
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">海景大床房</h3>
+                            <p class="room-subtitle">55㎡ · 特大床 · 最多2人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥1,180</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">🌊 海景阳台</span>
+                        <span class="amenity-tag">🛁 独立浴缸</span>
+                        <span class="amenity-tag">☕ 咖啡机</span>
+                        <span class="amenity-tag">🌅 日出景观</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>正面海景阳台</li>
+                        <li>独立浴缸配海景</li>
+                        <li>雀巢胶囊咖啡机</li>
+                        <li>最佳日出观赏位置</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=ocean-king" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('ocean-king')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card-detailed" data-price="budget" data-guests="2" data-feature="garden">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80" alt="园景标准房">
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">园景标准房</h3>
+                            <p class="room-subtitle">45㎡ · 大床 · 最多2人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥880</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">🌺 花园景观</span>
+                        <span class="amenity-tag">🛏️ 舒适床品</span>
+                        <span class="amenity-tag">❄️ 独立空调</span>
+                        <span class="amenity-tag">📶 高速WiFi</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>静谧花园景观</li>
+                        <li>五星级床品配置</li>
+                        <li>全套现代化设施</li>
+                        <li>经济实惠之选</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=garden-standard" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('garden-standard')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card-detailed" data-price="luxury" data-guests="6" data-feature="ocean pool">
+                <div class="room-gallery">
+                    <img src="https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?w=800&q=80" alt="总统套房">
+                    <span class="room-badge-premium" style="background: linear-gradient(135deg, #D4AF37, #FFD700);">顶级奢华</span>
+                </div>
+                <div class="room-content">
+                    <div class="room-header-detailed">
+                        <div>
+                            <h3 class="room-title-detailed">总统海景套房</h3>
+                            <p class="room-subtitle">200㎡ · 三卧室 · 最多6人</p>
+                        </div>
+                        <div class="room-price-detailed">
+                            <div class="price-main">¥3,680</div>
+                            <div class="price-unit">/晚</div>
+                        </div>
+                    </div>
+                    <div class="room-amenities">
+                        <span class="amenity-tag">👑 总统待遇</span>
+                        <span class="amenity-tag">🏊 无边泳池</span>
+                        <span class="amenity-tag">🍷 私人管家</span>
+                        <span class="amenity-tag">🚗 专属车位</span>
+                    </div>
+                    <ul class="room-highlights">
+                        <li>超大空间，三卧室设计</li>
+                        <li>私人无边际泳池</li>
+                        <li>24小时私人管家服务</li>
+                        <li>专属礼宾服务</li>
+                    </ul>
+                    <div class="room-actions">
+                        <a href="booking.html?room=presidential" class="btn btn-primary">立即预定</a>
+                        <button class="btn btn-secondary" onclick="showRoomDetail('presidential')">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🌴</div>
+                    <span>海悦轩</span>
+                </a>
+                <p>三亚精品民宿，为您打造难忘的度假体验。海天一色，静享三亚。</p>
+            </div>
+            <div class="footer-nav">
+                <h4 class="footer-title">快速导航</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="rooms.html">客房介绍</a></li>
+                    <li><a href="booking.html">在线预定</a></li>
+                </ul>
+            </div>
+            <div class="footer-nav">
+                <h4 class="footer-title">服务支持</h4>
+                <ul class="footer-links">
+                    <li><a href="#">入住须知</a></li>
+                    <li><a href="#">退改政策</a></li>
+                    <li><a href="#">常见问题</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="footer-title">联系我们</h4>
+                <p>📍 三亚市三亚湾路88号</p>
+                <p>📞 400-888-9999</p>
+                <p>✉️ hello@haiyuexuan.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 海悦轩精品民宿. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">📱</a>
+                <a href="#">📝</a>
+                <a href="#">📕</a>
+                <a href="#">🎵</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 筛选功能
+        const priceFilter = document.getElementById('priceFilter');
+        const guestFilter = document.getElementById('guestFilter');
+        const featureFilter = document.getElementById('featureFilter');
+        const roomCards = document.querySelectorAll('.room-card-detailed');
+
+        function filterRooms() {
+            const priceValue = priceFilter.value;
+            const guestValue = guestFilter.value;
+            const featureValue = featureFilter.value;
+
+            roomCards.forEach(card => {
+                const cardPrice = card.dataset.price;
+                const cardGuests = card.dataset.guests;
+                const cardFeatures = card.dataset.feature;
+
+                let showCard = true;
+
+                if (priceValue !== 'all' && cardPrice !== priceValue) {
+                    showCard = false;
+                }
+
+                if (guestValue !== 'all') {
+                    if (guestValue === '6' && parseInt(cardGuests) < 6) {
+                        showCard = false;
+                    } else if (guestValue !== '6' && cardGuests !== guestValue) {
+                        showCard = false;
+                    }
+                }
+
+                if (featureValue !== 'all' && !cardFeatures.includes(featureValue)) {
+                    showCard = false;
+                }
+
+                card.style.display = showCard ? 'flex' : 'none';
+                if (showCard) {
+                    card.style.animation = 'fadeIn 0.5s ease';
+                }
+            });
+        }
+
+        priceFilter.addEventListener('change', filterRooms);
+        guestFilter.addEventListener('change', filterRooms);
+        featureFilter.addEventListener('change', filterRooms);
+
+        function showRoomDetail(roomId) {
+            alert('房间详情功能即将上线！房间ID: ' + roomId);
+        }
+    </script>
+</body>
+</html>
